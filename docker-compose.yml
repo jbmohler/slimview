@@ -1,0 +1,12 @@
+services:
+  slimview:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dev/digikam4.db:/data/digikam4.db:ro
+      - ./dev/photos:/photos:ro
+      - ./dev/cache:/cache
+      - ./dev/tokens.json:/config/tokens.json:ro
+    environment:
+      - SLIMVIEW_SECRET_KEY=dev-secret-key
