@@ -251,13 +251,13 @@ body {
 
 .lightbox-prev {
   left: var(--spacing-lg);
-  top: 50%;
+  top: calc(50% - 2rem);
   transform: translateY(-50%);
 }
 
 .lightbox-next {
   right: var(--spacing-lg);
-  top: 50%;
+  top: calc(50% - 2rem);
   transform: translateY(-50%);
 }
 
