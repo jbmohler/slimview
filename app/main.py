@@ -46,6 +46,7 @@ def template_context(request: fastapi.Request, **kwargs) -> dict:
     return {
         "request": request,
         "base_path": config.BASE_PATH,
+        "gallery_title": config.GALLERY_TITLE,
         **kwargs,
     }
 
