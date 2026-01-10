@@ -110,6 +110,9 @@ SELECT a.relativePath FROM Albums a WHERE a.id = ?;
 - `Albums.relativePath` is relative to the collection root (e.g., `/2023/Christmas`)
 - Full photo path: `{PHOTOS_ROOT}{album.relativePath}/{image.name}`
 
+**Nested albums:**
+DigiKam supports hierarchical album structures via path hierarchy (e.g., `/2023`, `/2023/Summer`, `/2023/Summer/Beach`). Support browsing nested albums by parsing the path structure. The `Albums` table has a `parentAlbum` field that can be used for hierarchy, but path-based parsing is simpler.
+
 ### Thumbnails
 
 Generate on first request, cache forever (photos don't change):
@@ -150,6 +153,22 @@ Simple token-based auth:
 
 Load tokens at startup, no hot-reload needed (restart container to add tokens).
 
+### Configuration File
+
+App settings are stored in a JSON config file (default: `/config/slimview.json`):
+
+```json
+{
+  "gallery_title": "Family Photos",
+  "tokens": {
+    "a1b2c3d4...": {"name": "Alice", "created": "2024-01-15"}
+  }
+}
+```
+
+- `gallery_title`: Displayed in the header; defaults to "Photos" if not set
+- `tokens`: Authentication tokens (can also be in separate tokens.json for backwards compatibility)
+
 ### Jinja2 Templates
 
 **Base template provides:**
@@ -157,6 +176,11 @@ Load tokens at startup, no hot-reload needed (restart container to add tokens).
 - Alpine.js script (CDN)
 - CSS includes (reset.css, main.css)
 - Base path variable for URLs
+- Header with configurable gallery title (from JSON config)
+- Fixed footer with SlimView branding
+
+**Date formatting:**
+Display dates in "mmm. dd yyyy" format (e.g., "Jan. 15 2024"), not ISO format. Use a Jinja2 filter or format dates in Python before passing to templates.
 
 **URL generation:**
 Always use the `url_for` helper or prepend `{{ base_path }}`:
