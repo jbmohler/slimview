@@ -341,6 +341,29 @@ body {
   padding: var(--spacing-xl);
 }
 
+/* === Page Footer === */
+.page-footer {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-bg-secondary);
+  border-top-left-radius: var(--radius);
+  opacity: 0.6;
+  transition: opacity var(--transition);
+}
+
+.page-footer:hover {
+  opacity: 1;
+}
+
+.page-footer-brand {
+  font-size: 0.625rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 /* === Responsive === */
 @media (max-width: 640px) {
   :root {
