@@ -43,10 +43,10 @@
 - [x] `GET /thumb/{id}` - serve thumbnail (protected)
 - [x] Keep `/health` unprotected for monitoring
 
-### 2.2 Error Handling
-- [ ] Custom 404 page
-- [ ] Custom error page for DB/IO errors
-- [ ] Graceful handling of missing photos (placeholder or skip)
+### 2.2 Error Handling ✓
+- [x] Custom 404 page
+- [x] Custom error page for DB/IO errors
+- [x] Graceful handling of missing photos (returns 404)
 
 ## Phase 3: Templates
 
@@ -97,7 +97,7 @@
 - [x] `.lightbox-image` - centered photo
 - [x] `.lightbox-caption` - photo info display
 - [x] `.login-form` - centered login box (ready for auth)
-- [ ] `.error-page` - error display (deferred)
+- [x] `.error-page` - error display
 
 ### 4.3 Responsive Design ✓
 - [x] Mobile: 2 columns for photos

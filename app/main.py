@@ -42,6 +42,66 @@ app = fastapi.FastAPI(title="SlimView", docs_url=None, redoc_url=None)
 app.mount("/static", fastapi.staticfiles.StaticFiles(directory="static"), name="static")
 
 
+def error_response(
+    request: fastapi.Request,
+    code: int,
+    title: str,
+    message: str,
+) -> fastapi.responses.HTMLResponse:
+    """Render error page with given details."""
+    context = {
+        "request": request,
+        "base_path": config.BASE_PATH,
+        "gallery_title": config.GALLERY_TITLE,
+        "user": auth.get_current_user(request),
+        "code": code,
+        "title": title,
+        "message": message,
+    }
+    return templates.TemplateResponse("error.html", context, status_code=code)
+
+
+@app.exception_handler(404)
+async def not_found_handler(
+    request: fastapi.Request, exc: fastapi.HTTPException
+) -> fastapi.responses.HTMLResponse:
+    """Handle 404 Not Found errors."""
+    return error_response(
+        request,
+        404,
+        "Not Found",
+        "The page you're looking for doesn't exist.",
+    )
+
+
+@app.exception_handler(401)
+async def unauthorized_handler(
+    request: fastapi.Request, exc: fastapi.HTTPException
+) -> fastapi.responses.Response:
+    """Handle 401 Unauthorized errors."""
+    # Redirect to login for HTML requests
+    accept = request.headers.get("accept", "")
+    if "text/html" in accept:
+        return fastapi.responses.RedirectResponse(
+            url=f"{config.BASE_PATH}/login",
+            status_code=303,
+        )
+    return error_response(request, 401, "Unauthorized", "Authentication required.")
+
+
+@app.exception_handler(500)
+async def server_error_handler(
+    request: fastapi.Request, exc: Exception
+) -> fastapi.responses.HTMLResponse:
+    """Handle 500 Internal Server errors."""
+    return error_response(
+        request,
+        500,
+        "Server Error",
+        "Something went wrong. Please try again later.",
+    )
+
+
 def template_context(request: fastapi.Request, **kwargs) -> dict:
     """Build template context with common variables."""
     return {

@@ -386,6 +386,43 @@ a.breadcrumb-item:hover {
   padding: var(--spacing-xl);
 }
 
+/* === Error Page === */
+.error-page {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.error-code {
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  line-height: 1;
+  margin-bottom: var(--spacing-md);
+}
+
+.error-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.error-message {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-lg);
+}
+
+.error-link {
+  color: var(--color-accent);
+}
+
+.error-link:hover {
+  text-decoration: underline;
+}
+
 /* === Page Footer === */
 .page-footer {
   position: fixed;
