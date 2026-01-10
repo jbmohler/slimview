@@ -1,0 +1,19 @@
+/* === SlimView Styles === */
+
+:root {
+  --color-bg: #1a1a1a;
+  --color-bg-secondary: #2a2a2a;
+  --color-text: #e0e0e0;
+  --color-text-muted: #888;
+  --color-accent: #4a9eff;
+  --spacing-unit: 0.5rem;
+  --thumb-size: 200px;
+  --radius: 4px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Placeholder styles - will expand as we build */

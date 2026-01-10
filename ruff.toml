@@ -1,0 +1,21 @@
+# Ruff configuration for SlimView
+
+target-version = "py313"
+line-length = 100
+
+[lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+]
+ignore = [
+    "E501",   # line too long (let formatter handle it)
+]
+
+[lint.isort]
+force-single-line = true
