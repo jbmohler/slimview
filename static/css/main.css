@@ -58,6 +58,21 @@ body {
   color: var(--color-accent);
 }
 
+.logout-form {
+  display: inline;
+}
+
+.logout-button {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  background: none;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  color: var(--color-accent);
+}
+
 /* === Page Main === */
 .page-main {
   padding: var(--spacing-lg);

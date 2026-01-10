@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login - {{ gallery_title }}{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <form class="login-form" method="post" action="{{ base_path }}/login">
+        <h1>{{ gallery_title }}</h1>
+
+        {% if error %}
+        <div class="form-error">{{ error }}</div>
+        {% endif %}
+
+        <div class="form-group">
+            <label class="form-label" for="token">Access Token</label>
+            <input class="form-input" type="password" id="token" name="token"
+                   placeholder="Enter your access token" required autofocus>
+        </div>
+
+        <button class="form-button" type="submit">Sign In</button>
+    </form>
+</div>
+{% endblock %}

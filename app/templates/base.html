@@ -14,6 +14,11 @@
         <a href="{{ base_path }}/albums" class="page-header-title">{{ gallery_title }}</a>
         <nav class="page-header-nav">
             {% block header_nav %}{% endblock %}
+            {% if user %}
+            <form action="{{ base_path }}/logout" method="post" class="logout-form">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+            {% endif %}
         </nav>
     </header>
 

@@ -8,6 +8,7 @@ import fastapi.responses
 import fastapi.staticfiles
 import fastapi.templating
 
+from . import auth
 from . import config
 from . import digikam
 from . import thumbnails
@@ -47,6 +48,7 @@ def template_context(request: fastapi.Request, **kwargs) -> dict:
         "request": request,
         "base_path": config.BASE_PATH,
         "gallery_title": config.GALLERY_TITLE,
+        "user": auth.get_current_user(request),
         **kwargs,
     }
 
@@ -60,8 +62,60 @@ async def index():
     )
 
 
+@app.get("/login", response_class=fastapi.responses.HTMLResponse)
+async def login_page(request: fastapi.Request, error: str | None = None):
+    """Show login form."""
+    # If already authenticated, redirect to albums
+    if auth.get_current_user(request):
+        return fastapi.responses.RedirectResponse(
+            url=f"{config.BASE_PATH}/albums",
+            status_code=302,
+        )
+    return templates.TemplateResponse(
+        "login.html",
+        template_context(request, error=error),
+    )
+
+
+@app.post("/login", response_class=fastapi.responses.RedirectResponse)
+async def login_submit(request: fastapi.Request, token: str = fastapi.Form(...)):
+    """Process login form submission."""
+    user = auth.validate_token(token)
+    if not user:
+        return templates.TemplateResponse(
+            "login.html",
+            template_context(request, error="Invalid access token"),
+            status_code=401,
+        )
+
+    # Create redirect response with signed cookie
+    response = fastapi.responses.RedirectResponse(
+        url=f"{config.BASE_PATH}/albums",
+        status_code=303,
+    )
+    response.set_cookie(
+        key=auth.COOKIE_NAME,
+        value=auth.create_signed_cookie(token),
+        max_age=auth.COOKIE_MAX_AGE,
+        httponly=True,
+        samesite="lax",
+    )
+    return response
+
+
+@app.post("/logout", response_class=fastapi.responses.RedirectResponse)
+async def logout():
+    """Clear authentication cookie and redirect to login."""
+    response = fastapi.responses.RedirectResponse(
+        url=f"{config.BASE_PATH}/login",
+        status_code=303,
+    )
+    response.delete_cookie(key=auth.COOKIE_NAME)
+    return response
+
+
 @app.get("/albums", response_class=fastapi.responses.HTMLResponse)
-async def albums_list(request: fastapi.Request):
+async def albums_list(request: fastapi.Request, _user: auth.AuthDep):
     """List all albums."""
     albums = digikam.get_albums()
     return templates.TemplateResponse(
@@ -71,7 +125,7 @@ async def albums_list(request: fastapi.Request):
 
 
 @app.get("/albums/{album_id}", response_class=fastapi.responses.HTMLResponse)
-async def album_detail(request: fastapi.Request, album_id: int):
+async def album_detail(request: fastapi.Request, album_id: int, _user: auth.AuthDep):
     """Show photos in an album."""
     album = digikam.get_album(album_id)
     if not album:
@@ -84,7 +138,7 @@ async def album_detail(request: fastapi.Request, album_id: int):
 
 
 @app.get("/photo/{photo_id}")
-async def photo_full(photo_id: int):
+async def photo_full(photo_id: int, _user: auth.AuthDep):
     """Serve full-size photo."""
     path = digikam.get_photo_path(photo_id)
     if not path or not path.exists():
@@ -96,7 +150,7 @@ async def photo_full(photo_id: int):
 
 
 @app.get("/thumb/{photo_id}")
-async def photo_thumb(photo_id: int):
+async def photo_thumb(photo_id: int, _user: auth.AuthDep):
     """Serve thumbnail, generating if needed."""
     photo = digikam.get_photo(photo_id)
     if not photo:

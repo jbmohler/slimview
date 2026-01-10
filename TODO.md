@@ -21,26 +21,26 @@
 - [x] Lazy generation: check cache first, generate on miss
 - [x] Fallback to full-size if generation fails
 
-### 1.3 Authentication (`app/auth.py`)
-- [ ] Load tokens from JSON file at startup
-- [ ] `validate_token(token)` - returns user info or None
-- [ ] FastAPI dependency for protected routes
-- [ ] Token from cookie (`slimview_token`) or query param (`?token=`)
-- [ ] Login route sets secure cookie
-- [ ] Logout route clears cookie
+### 1.3 Authentication (`app/auth.py`) ✓
+- [x] Load tokens from JSON file at startup
+- [x] `validate_token(token)` - returns user info or None
+- [x] FastAPI dependency for protected routes
+- [x] Token from cookie (`slimview_token`) or query param (`?token=`)
+- [x] Login route sets secure cookie
+- [x] Logout route clears cookie
 
 ## Phase 2: Routes and Views
 
 ### 2.1 Route Structure (`app/main.py`) ✓
 - [x] Setup Jinja2 templates with base_path context
-- [x] `GET /` - redirect to /albums (auth check deferred to Phase 1.3)
-- [ ] `GET /login` - login form (Phase 1.3)
-- [ ] `POST /login` - validate token, set cookie, redirect (Phase 1.3)
-- [ ] `POST /logout` - clear cookie, redirect to login (Phase 1.3)
-- [x] `GET /albums` - album listing (protection deferred to Phase 1.3)
-- [x] `GET /albums/{id}` - photo grid for album (protection deferred to Phase 1.3)
-- [x] `GET /photo/{id}` - serve full-size photo (protection deferred to Phase 1.3)
-- [x] `GET /thumb/{id}` - serve thumbnail (actual generation in Phase 1.2)
+- [x] `GET /` - redirect to /albums
+- [x] `GET /login` - login form
+- [x] `POST /login` - validate token, set cookie, redirect
+- [x] `POST /logout` - clear cookie, redirect to login
+- [x] `GET /albums` - album listing (protected)
+- [x] `GET /albums/{id}` - photo grid for album (protected)
+- [x] `GET /photo/{id}` - serve full-size photo (protected)
+- [x] `GET /thumb/{id}` - serve thumbnail (protected)
 - [x] Keep `/health` unprotected for monitoring
 
 ### 2.2 Error Handling
@@ -58,10 +58,10 @@
 - [x] Base path variable for all URLs
 - [x] Simple header with app name and nav slot
 
-### 3.2 Login Page (`app/templates/login.html`)
-- [ ] Simple form: token input + submit (Phase 1.3)
-- [ ] Error message display
-- [ ] Minimal styling
+### 3.2 Login Page (`app/templates/login.html`) ✓
+- [x] Simple form: token input + submit
+- [x] Error message display
+- [x] Minimal styling
 
 ### 3.3 Albums Page (`app/templates/albums.html`) ✓
 - [x] Grid/list of albums
