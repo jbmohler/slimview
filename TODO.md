@@ -115,7 +115,7 @@
   - `./dev/tokens.json:/config/tokens.json:ro`
   - `./dev/slimview.json:/config/slimview.json:ro`
 - [x] Create sample `dev/tokens.json`
-- [ ] Document dev workflow in README
+- [x] Document dev workflow in README
 
 ### 5.2 Testing ✓
 - [x] Unit tests for digikam.py queries (21 tests)
@@ -123,10 +123,10 @@
 - [x] Update tests for new nested album functions
 - [ ] Manual test of full flow: login -> browse -> lightbox
 
-### 5.3 Documentation
-- [ ] Update README with final usage instructions
-- [ ] Document token generation/management
-- [ ] Production deployment notes (reverse proxy, HTTPS)
+### 5.3 Documentation ✓
+- [x] Update README with final usage instructions
+- [x] Document token generation/management
+- [x] Production deployment notes (reverse proxy, HTTPS)
 
 ## Phase 6: Future Enhancements (Not MVP)
 
