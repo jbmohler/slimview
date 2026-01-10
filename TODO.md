@@ -2,14 +2,14 @@
 
 ## Phase 1: Core Backend
 
-### 1.1 DigiKam Database Reader (`app/digikam.py`)
-- [ ] Create module with read-only SQLite connection helper
-- [ ] `get_albums()` - list all albums with photo counts, sorted by path
-- [ ] `get_album(album_id)` - single album with metadata
-- [ ] `get_photos(album_id)` - photos in album with dates and captions
-- [ ] `get_photo(photo_id)` - single photo with full path resolution
-- [ ] Handle missing/corrupt database gracefully
-- [ ] Write unit tests against dev database
+### 1.1 DigiKam Database Reader (`app/digikam.py`) ✓
+- [x] Create module with read-only SQLite connection helper
+- [x] `get_albums()` - list all albums with photo counts, sorted by path
+- [x] `get_album(album_id)` - single album with metadata
+- [x] `get_photos(album_id)` - photos in album with dates and captions
+- [x] `get_photo(photo_id)` - single photo with full path resolution
+- [x] Handle missing/corrupt database gracefully
+- [x] Write unit tests against dev database (15 tests)
 
 ### 1.2 Thumbnail Generator (`app/thumbnails.py`)
 - [ ] `get_thumbnail_path(photo_id, album_id)` - returns cache path
