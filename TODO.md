@@ -106,14 +106,15 @@
 
 ## Phase 5: Integration and Polish
 
-### 5.1 Docker Dev Workflow
-- [ ] Update Dockerfile if needed
-- [ ] Create `docker-compose.yml` for dev with mounted volumes:
+### 5.1 Docker Dev Workflow ✓
+- [x] Update Dockerfile with CONFIG_FILE env var
+- [x] Create `docker-compose.yml` for dev with mounted volumes:
   - `./dev/photos:/photos:ro`
   - `./dev/digikam4.db:/data/digikam4.db:ro`
   - `./dev/cache:/cache`
   - `./dev/tokens.json:/config/tokens.json:ro`
-- [ ] Create sample `dev/tokens.json`
+  - `./dev/slimview.json:/config/slimview.json:ro`
+- [x] Create sample `dev/tokens.json`
 - [ ] Document dev workflow in README
 
 ### 5.2 Testing

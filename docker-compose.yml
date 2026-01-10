@@ -8,5 +8,6 @@ services:
       - ./dev/photos:/photos:ro
       - ./dev/cache:/cache
       - ./dev/tokens.json:/config/tokens.json:ro
+      - ./dev/slimview.json:/config/slimview.json:ro
     environment:
       - SLIMVIEW_SECRET_KEY=dev-secret-key
