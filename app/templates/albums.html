@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Albums - SlimView{% endblock %}
+
+{% block content %}
+<div class="albums-page">
+    <h1 class="page-title">Albums</h1>
+
+    <div class="album-list">
+        {% for album in albums %}
+        <a href="{{ base_path }}/albums/{{ album.id }}" class="album-card">
+            <div class="album-card-name">{{ album.name }}</div>
+            <div class="album-card-meta">{{ album.photo_count }} photos</div>
+            {% if album.date %}
+            <div class="album-card-date">{{ album.date }}</div>
+            {% endif %}
+        </a>
+        {% else %}
+        <p class="empty-message">No albums found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

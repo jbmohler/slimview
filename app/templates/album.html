@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ album.name }} - SlimView{% endblock %}
+
+{% block header_nav %}
+<a href="{{ base_path }}/albums" class="nav-link">All Albums</a>
+{% endblock %}
+
+{% block content %}
+<div class="album-page" x-data="{ lightbox: null, index: 0 }">
+    <h1 class="page-title">{{ album.name }}</h1>
+    <p class="album-meta">{{ album.photo_count }} photos{% if album.date %} &middot; {{ album.date }}{% endif %}</p>
+
+    <div class="photo-grid">
+        {% for photo in photos %}
+        <div class="photo-card" @click="lightbox = {{ loop.index0 }}; index = {{ loop.index0 }}">
+            <img
+                src="{{ base_path }}/thumb/{{ photo.id }}"
+                alt="{{ photo.caption or photo.filename }}"
+                class="photo-card-image"
+                loading="lazy"
+            >
+            {% if photo.caption %}
+            <div class="photo-card-caption">{{ photo.caption }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Lightbox -->
+    <div
+        class="lightbox"
+        x-show="lightbox !== null"
+        x-cloak
+        @click="lightbox = null"
+        @keydown.escape.window="lightbox = null"
+        @keydown.arrow-left.window="index = (index - 1 + {{ photos|length }}) % {{ photos|length }}; lightbox = index"
+        @keydown.arrow-right.window="index = (index + 1) % {{ photos|length }}; lightbox = index"
+    >
+        <div class="lightbox-content" @click.stop>
+            {% for photo in photos %}
+            <template x-if="lightbox === {{ loop.index0 }}">
+                <div class="lightbox-inner">
+                    <img
+                        src="{{ base_path }}/photo/{{ photo.id }}"
+                        alt="{{ photo.caption or photo.filename }}"
+                        class="lightbox-image"
+                    >
+                    <div class="lightbox-caption">
+                        {% if photo.caption %}
+                        <span class="lightbox-caption-text">{{ photo.caption }}</span>
+                        {% endif %}
+                        {% if photo.date %}
+                        <span class="lightbox-caption-date">{{ photo.date[:10] }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </template>
+            {% endfor %}
+        </div>
+        <button class="lightbox-close" @click="lightbox = null">&times;</button>
+        <button class="lightbox-prev" @click.stop="index = (index - 1 + {{ photos|length }}) % {{ photos|length }}; lightbox = index">&lsaquo;</button>
+        <button class="lightbox-next" @click.stop="index = (index + 1) % {{ photos|length }}; lightbox = index">&rsaquo;</button>
+    </div>
+</div>
+{% endblock %}

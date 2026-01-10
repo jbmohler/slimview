@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SlimView{% endblock %}</title>
+    <link rel="stylesheet" href="{{ base_path }}/static/css/reset.css">
+    <link rel="stylesheet" href="{{ base_path }}/static/css/main.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body>
+    <header class="page-header">
+        <a href="{{ base_path }}/albums" class="page-header-title">SlimView</a>
+        <nav class="page-header-nav">
+            {% block header_nav %}{% endblock %}
+        </nav>
+    </header>
+
+    <main class="page-main">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -31,17 +31,17 @@
 
 ## Phase 2: Routes and Views
 
-### 2.1 Route Structure (`app/main.py`)
-- [ ] Setup Jinja2 templates with base_path context
-- [ ] `GET /` - redirect to /albums or /login based on auth
-- [ ] `GET /login` - login form
-- [ ] `POST /login` - validate token, set cookie, redirect
-- [ ] `POST /logout` - clear cookie, redirect to login
-- [ ] `GET /albums` - album listing (protected)
-- [ ] `GET /albums/{id}` - photo grid for album (protected)
-- [ ] `GET /photo/{id}` - serve full-size photo (protected)
-- [ ] `GET /thumb/{id}` - serve thumbnail (protected)
-- [ ] Keep `/health` unprotected for monitoring
+### 2.1 Route Structure (`app/main.py`) ✓
+- [x] Setup Jinja2 templates with base_path context
+- [x] `GET /` - redirect to /albums (auth check deferred to Phase 1.3)
+- [ ] `GET /login` - login form (Phase 1.3)
+- [ ] `POST /login` - validate token, set cookie, redirect (Phase 1.3)
+- [ ] `POST /logout` - clear cookie, redirect to login (Phase 1.3)
+- [x] `GET /albums` - album listing (protection deferred to Phase 1.3)
+- [x] `GET /albums/{id}` - photo grid for album (protection deferred to Phase 1.3)
+- [x] `GET /photo/{id}` - serve full-size photo (protection deferred to Phase 1.3)
+- [x] `GET /thumb/{id}` - serve thumbnail (actual generation in Phase 1.2)
+- [x] Keep `/health` unprotected for monitoring
 
 ### 2.2 Error Handling
 - [ ] Custom 404 page
@@ -50,34 +50,34 @@
 
 ## Phase 3: Templates
 
-### 3.1 Base Template (`app/templates/base.html`)
-- [ ] HTML5 doctype, charset, viewport
-- [ ] Include reset.css and main.css
-- [ ] Include Alpine.js from CDN
-- [ ] Block for title, content
-- [ ] Base path variable for all URLs
-- [ ] Simple header with app name and logout link
+### 3.1 Base Template (`app/templates/base.html`) ✓
+- [x] HTML5 doctype, charset, viewport
+- [x] Include reset.css and main.css
+- [x] Include Alpine.js from CDN
+- [x] Block for title, content
+- [x] Base path variable for all URLs
+- [x] Simple header with app name and nav slot
 
 ### 3.2 Login Page (`app/templates/login.html`)
-- [ ] Simple form: token input + submit
+- [ ] Simple form: token input + submit (Phase 1.3)
 - [ ] Error message display
 - [ ] Minimal styling
 
-### 3.3 Albums Page (`app/templates/albums.html`)
-- [ ] Grid/list of albums
-- [ ] Show: album name, photo count, date range
-- [ ] Thumbnail preview (first photo or folder icon)
-- [ ] Link to album detail
+### 3.3 Albums Page (`app/templates/albums.html`) ✓
+- [x] Grid/list of albums
+- [x] Show: album name, photo count, date
+- [ ] Thumbnail preview (first photo or folder icon) - enhancement
+- [x] Link to album detail
 
-### 3.4 Album Detail Page (`app/templates/album.html`)
-- [ ] Album title and metadata
-- [ ] Photo grid with thumbnails
-- [ ] Photo caption on hover or below
-- [ ] Lightbox for full-size viewing (Alpine.js)
-  - Click thumbnail to open
-  - Keyboard nav (left/right arrows, escape to close)
-  - Show caption and date in lightbox
-- [ ] Back link to albums list
+### 3.4 Album Detail Page (`app/templates/album.html`) ✓
+- [x] Album title and metadata
+- [x] Photo grid with thumbnails
+- [x] Photo caption below thumbnail
+- [x] Lightbox for full-size viewing (Alpine.js)
+  - [x] Click thumbnail to open
+  - [x] Keyboard nav (left/right arrows, escape to close)
+  - [x] Show caption and date in lightbox
+- [x] Back link to albums list
 
 ## Phase 4: Styling
 
