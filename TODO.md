@@ -79,31 +79,30 @@
   - [x] Show caption and date in lightbox
 - [x] Back link to albums list
 
-## Phase 4: Styling
+## Phase 4: Styling ✓
 
-### 4.1 CSS Variables (`static/css/main.css`)
-- [ ] Color scheme (dark theme for photo viewing)
-- [ ] Spacing scale
-- [ ] Typography
-- [ ] Responsive breakpoints
+### 4.1 CSS Variables (`static/css/main.css`) ✓
+- [x] Color scheme (dark theme for photo viewing)
+- [x] Spacing scale (xs through xl)
+- [x] Typography (system fonts)
+- [x] Responsive breakpoints (640px, 1024px)
 
-### 4.2 Component Styles
-- [ ] `.page-header` - app header
-- [ ] `.album-list` - albums page grid
-- [ ] `.album-card` - individual album preview
-- [ ] `.photo-grid` - photo thumbnails grid
-- [ ] `.photo-card` - individual thumbnail with caption
-- [ ] `.lightbox` - fullscreen overlay
-- [ ] `.lightbox-image` - centered photo
-- [ ] `.lightbox-caption` - photo info display
-- [ ] `.login-form` - centered login box
-- [ ] `.error-page` - error display
+### 4.2 Component Styles ✓
+- [x] `.page-header` - app header
+- [x] `.album-list` - albums page grid
+- [x] `.album-card` - individual album preview
+- [x] `.photo-grid` - photo thumbnails grid
+- [x] `.photo-card` - individual thumbnail with caption
+- [x] `.lightbox` - fullscreen overlay
+- [x] `.lightbox-image` - centered photo
+- [x] `.lightbox-caption` - photo info display
+- [x] `.login-form` - centered login box (ready for auth)
+- [ ] `.error-page` - error display (deferred)
 
-### 4.3 Responsive Design
-- [ ] Mobile: 2 columns for photos
-- [ ] Tablet: 3-4 columns
-- [ ] Desktop: 4-6 columns
-- [ ] Lightbox works on touch devices
+### 4.3 Responsive Design ✓
+- [x] Mobile: 2 columns for photos
+- [x] Desktop: auto-fill grid columns
+- [x] Lightbox navigation sized for touch
 
 ## Phase 5: Integration and Polish
 
