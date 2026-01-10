@@ -86,6 +86,32 @@ body {
   margin-bottom: var(--spacing-md);
 }
 
+/* === Breadcrumbs === */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  font-size: 0.875rem;
+}
+
+.breadcrumb-item {
+  color: var(--color-text-muted);
+}
+
+a.breadcrumb-item:hover {
+  color: var(--color-accent);
+}
+
+.breadcrumb-current {
+  color: var(--color-text);
+}
+
+.breadcrumb-sep {
+  color: var(--color-text-muted);
+}
+
 /* === Albums Page === */
 .albums-page {
   /* Container for albums list */
@@ -95,6 +121,10 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--spacing-md);
+}
+
+.album-list-nested {
+  margin-bottom: var(--spacing-xl);
 }
 
 .album-card {

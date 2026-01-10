@@ -116,24 +116,34 @@ async def logout():
 
 @app.get("/albums", response_class=fastapi.responses.HTMLResponse)
 async def albums_list(request: fastapi.Request, _user: auth.AuthDep):
-    """List all albums."""
-    albums = digikam.get_albums()
+    """List top-level albums."""
+    albums = digikam.get_albums()  # Returns only top-level albums
     return templates.TemplateResponse(
         "albums.html",
-        template_context(request, albums=albums),
+        template_context(request, albums=albums, breadcrumbs=[]),
     )
 
 
 @app.get("/albums/{album_id}", response_class=fastapi.responses.HTMLResponse)
 async def album_detail(request: fastapi.Request, album_id: int, _user: auth.AuthDep):
-    """Show photos in an album."""
+    """Show album contents (photos and/or child albums)."""
     album = digikam.get_album(album_id)
     if not album:
         raise fastapi.HTTPException(status_code=404, detail="Album not found")
+
     photos = digikam.get_photos(album_id)
+    child_albums = digikam.get_albums(parent_path=album.path)
+    breadcrumbs = digikam.get_breadcrumbs(album.path)
+
     return templates.TemplateResponse(
         "album.html",
-        template_context(request, album=album, photos=photos),
+        template_context(
+            request,
+            album=album,
+            photos=photos,
+            child_albums=child_albums,
+            breadcrumbs=breadcrumbs,
+        ),
     )
 
 

@@ -3,14 +3,55 @@
 {% block title %}{{ album.name }} - SlimView{% endblock %}
 
 {% block header_nav %}
-<a href="{{ base_path }}/albums" class="nav-link">All Albums</a>
+<a href="{{ base_path }}/albums" class="nav-link">Albums</a>
 {% endblock %}
 
 {% block content %}
 <div class="album-page" x-data="{ lightbox: null, index: 0 }">
-    <h1 class="page-title">{{ album.name }}</h1>
-    <p class="album-meta">{{ album.photo_count }} photos{% if album.date %} &middot; {{ album.date|format_date }}{% endif %}</p>
+    <!-- Breadcrumbs -->
+    {% if breadcrumbs %}
+    <nav class="breadcrumbs">
+        <a href="{{ base_path }}/albums" class="breadcrumb-item">Albums</a>
+        {% for name, path, album_id in breadcrumbs %}
+        <span class="breadcrumb-sep">/</span>
+        {% if album_id and album_id != album.id %}
+        <a href="{{ base_path }}/albums/{{ album_id }}" class="breadcrumb-item">{{ name }}</a>
+        {% else %}
+        <span class="breadcrumb-item breadcrumb-current">{{ name }}</span>
+        {% endif %}
+        {% endfor %}
+    </nav>
+    {% endif %}
 
+    <h1 class="page-title">{{ album.name }}</h1>
+    <p class="album-meta">
+        {% if album.photo_count %}{{ album.photo_count }} photo{% if album.photo_count != 1 %}s{% endif %}{% endif %}
+        {% if album.photo_count and album.child_count %} &middot; {% endif %}
+        {% if album.child_count %}{{ album.child_count }} folder{% if album.child_count != 1 %}s{% endif %}{% endif %}
+        {% if album.date %} &middot; {{ album.date|format_date }}{% endif %}
+    </p>
+
+    <!-- Child Albums -->
+    {% if child_albums %}
+    <div class="album-list album-list-nested">
+        {% for child in child_albums %}
+        <a href="{{ base_path }}/albums/{{ child.id }}" class="album-card">
+            <div class="album-card-name">{{ child.name }}</div>
+            <div class="album-card-meta">
+                {% if child.photo_count %}{{ child.photo_count }} photo{% if child.photo_count != 1 %}s{% endif %}{% endif %}
+                {% if child.photo_count and child.child_count %}, {% endif %}
+                {% if child.child_count %}{{ child.child_count }} folder{% if child.child_count != 1 %}s{% endif %}{% endif %}
+            </div>
+            {% if child.date %}
+            <div class="album-card-date">{{ child.date|format_date }}</div>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Photos -->
+    {% if photos %}
     <div class="photo-grid">
         {% for photo in photos %}
         <div class="photo-card" @click="lightbox = {{ loop.index0 }}; index = {{ loop.index0 }}">
@@ -62,5 +103,10 @@
         <button class="lightbox-prev" @click.stop="index = (index - 1 + {{ photos|length }}) % {{ photos|length }}; lightbox = index">&lsaquo;</button>
         <button class="lightbox-next" @click.stop="index = (index + 1) % {{ photos|length }}; lightbox = index">&rsaquo;</button>
     </div>
+    {% endif %}
+
+    {% if not photos and not child_albums %}
+    <p class="empty-message">This album is empty.</p>
+    {% endif %}
 </div>
 {% endblock %}

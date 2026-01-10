@@ -149,7 +149,7 @@ These are out of scope for initial implementation but noted for later:
 - [x] **Lightbox arrows**: Left/right navigation arrows are slightly below vertical center; should be centered
 - [x] **Repository title**: Add JSON config option for a custom gallery title displayed in the upper right header
 - [x] **Branding placement**: Move "SlimView" branding from header to a small fixed footer
-- [ ] **Nested albums**: DigiKam supports hierarchical albums; add support for browsing nested album structure and update dev data to include nested album examples
+- [x] **Nested albums**: DigiKam supports hierarchical albums; add support for browsing nested album structure
 
 ---
 

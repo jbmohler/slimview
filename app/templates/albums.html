@@ -10,7 +10,11 @@
         {% for album in albums %}
         <a href="{{ base_path }}/albums/{{ album.id }}" class="album-card">
             <div class="album-card-name">{{ album.name }}</div>
-            <div class="album-card-meta">{{ album.photo_count }} photos</div>
+            <div class="album-card-meta">
+                {% if album.photo_count %}{{ album.photo_count }} photo{% if album.photo_count != 1 %}s{% endif %}{% endif %}
+                {% if album.photo_count and album.child_count %}, {% endif %}
+                {% if album.child_count %}{{ album.child_count }} folder{% if album.child_count != 1 %}s{% endif %}{% endif %}
+            </div>
             {% if album.date %}
             <div class="album-card-date">{{ album.date|format_date }}</div>
             {% endif %}
