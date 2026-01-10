@@ -1,0 +1,158 @@
+# SlimView Implementation Plan
+
+## Phase 1: Core Backend
+
+### 1.1 DigiKam Database Reader (`app/digikam.py`)
+- [ ] Create module with read-only SQLite connection helper
+- [ ] `get_albums()` - list all albums with photo counts, sorted by path
+- [ ] `get_album(album_id)` - single album with metadata
+- [ ] `get_photos(album_id)` - photos in album with dates and captions
+- [ ] `get_photo(photo_id)` - single photo with full path resolution
+- [ ] Handle missing/corrupt database gracefully
+- [ ] Write unit tests against dev database
+
+### 1.2 Thumbnail Generator (`app/thumbnails.py`)
+- [ ] `get_thumbnail_path(photo_id, album_id)` - returns cache path
+- [ ] `generate_thumbnail(source_path, dest_path)` - creates thumbnail
+  - 300x300 max, maintain aspect ratio
+  - EXIF orientation handling via `ImageOps.exif_transpose`
+  - JPEG quality 80
+  - Create parent directories as needed
+- [ ] Lazy generation: check cache first, generate on miss
+- [ ] Return placeholder path if source missing
+
+### 1.3 Authentication (`app/auth.py`)
+- [ ] Load tokens from JSON file at startup
+- [ ] `validate_token(token)` - returns user info or None
+- [ ] FastAPI dependency for protected routes
+- [ ] Token from cookie (`slimview_token`) or query param (`?token=`)
+- [ ] Login route sets secure cookie
+- [ ] Logout route clears cookie
+
+## Phase 2: Routes and Views
+
+### 2.1 Route Structure (`app/main.py`)
+- [ ] Setup Jinja2 templates with base_path context
+- [ ] `GET /` - redirect to /albums or /login based on auth
+- [ ] `GET /login` - login form
+- [ ] `POST /login` - validate token, set cookie, redirect
+- [ ] `POST /logout` - clear cookie, redirect to login
+- [ ] `GET /albums` - album listing (protected)
+- [ ] `GET /albums/{id}` - photo grid for album (protected)
+- [ ] `GET /photo/{id}` - serve full-size photo (protected)
+- [ ] `GET /thumb/{id}` - serve thumbnail (protected)
+- [ ] Keep `/health` unprotected for monitoring
+
+### 2.2 Error Handling
+- [ ] Custom 404 page
+- [ ] Custom error page for DB/IO errors
+- [ ] Graceful handling of missing photos (placeholder or skip)
+
+## Phase 3: Templates
+
+### 3.1 Base Template (`app/templates/base.html`)
+- [ ] HTML5 doctype, charset, viewport
+- [ ] Include reset.css and main.css
+- [ ] Include Alpine.js from CDN
+- [ ] Block for title, content
+- [ ] Base path variable for all URLs
+- [ ] Simple header with app name and logout link
+
+### 3.2 Login Page (`app/templates/login.html`)
+- [ ] Simple form: token input + submit
+- [ ] Error message display
+- [ ] Minimal styling
+
+### 3.3 Albums Page (`app/templates/albums.html`)
+- [ ] Grid/list of albums
+- [ ] Show: album name, photo count, date range
+- [ ] Thumbnail preview (first photo or folder icon)
+- [ ] Link to album detail
+
+### 3.4 Album Detail Page (`app/templates/album.html`)
+- [ ] Album title and metadata
+- [ ] Photo grid with thumbnails
+- [ ] Photo caption on hover or below
+- [ ] Lightbox for full-size viewing (Alpine.js)
+  - Click thumbnail to open
+  - Keyboard nav (left/right arrows, escape to close)
+  - Show caption and date in lightbox
+- [ ] Back link to albums list
+
+## Phase 4: Styling
+
+### 4.1 CSS Variables (`static/css/main.css`)
+- [ ] Color scheme (dark theme for photo viewing)
+- [ ] Spacing scale
+- [ ] Typography
+- [ ] Responsive breakpoints
+
+### 4.2 Component Styles
+- [ ] `.page-header` - app header
+- [ ] `.album-list` - albums page grid
+- [ ] `.album-card` - individual album preview
+- [ ] `.photo-grid` - photo thumbnails grid
+- [ ] `.photo-card` - individual thumbnail with caption
+- [ ] `.lightbox` - fullscreen overlay
+- [ ] `.lightbox-image` - centered photo
+- [ ] `.lightbox-caption` - photo info display
+- [ ] `.login-form` - centered login box
+- [ ] `.error-page` - error display
+
+### 4.3 Responsive Design
+- [ ] Mobile: 2 columns for photos
+- [ ] Tablet: 3-4 columns
+- [ ] Desktop: 4-6 columns
+- [ ] Lightbox works on touch devices
+
+## Phase 5: Integration and Polish
+
+### 5.1 Docker Dev Workflow
+- [ ] Update Dockerfile if needed
+- [ ] Create `docker-compose.yml` for dev with mounted volumes:
+  - `./dev/photos:/photos:ro`
+  - `./dev/digikam4.db:/data/digikam4.db:ro`
+  - `./dev/cache:/cache`
+  - `./dev/tokens.json:/config/tokens.json:ro`
+- [ ] Create sample `dev/tokens.json`
+- [ ] Document dev workflow in README
+
+### 5.2 Testing
+- [ ] Unit tests for digikam.py queries
+- [ ] Unit tests for auth token validation
+- [ ] Update test_server.py for new routes
+- [ ] Manual test of full flow: login -> browse -> lightbox
+
+### 5.3 Documentation
+- [ ] Update README with final usage instructions
+- [ ] Document token generation/management
+- [ ] Production deployment notes (reverse proxy, HTTPS)
+
+## Phase 6: Future Enhancements (Not MVP)
+
+These are out of scope for initial implementation but noted for later:
+
+- [ ] Album cover image selection
+- [ ] Date range display on albums
+- [ ] Sorting options (date, name)
+- [ ] Search/filter within album
+- [ ] Slideshow mode
+- [ ] Download original button
+- [ ] Admin UI for token management
+- [ ] Token expiry
+- [ ] Per-album permissions
+
+---
+
+## Implementation Order
+
+Recommended sequence:
+1. **1.1** DigiKam reader - foundation for everything
+2. **2.1** Basic routes (albums list, album detail) with dummy templates
+3. **3.1-3.4** Templates - get pages rendering
+4. **1.2** Thumbnails - make photo grid work
+5. **4.1-4.3** Styling - make it look decent
+6. **1.3 + 2.1** Auth - lock it down
+7. **5.1-5.3** Integration and docs
+
+This order allows testing each layer before adding the next.

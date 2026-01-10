@@ -12,3 +12,6 @@ __pycache__/
 
 # Cache
 .ruff_cache/
+
+# Generated dev data
+dev/
