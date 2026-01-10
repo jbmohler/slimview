@@ -97,11 +97,17 @@ def get_albums(parent_path: str | None = None) -> list[Album]:
                 if "/" in remainder:
                     continue  # Not a direct child
             else:
-                # Looking for top-level albums (no parent or first level)
-                # Count slashes to determine depth
-                depth = path.count("/")
-                if depth != 1:  # Top level has exactly 1 slash (e.g., /2023)
-                    continue
+                # Looking for root-level albums (albums with no parent in DB)
+                # Find the parent path of this album
+                last_slash = path.rfind("/")
+                if last_slash <= 0:
+                    # This is a depth-1 album like /2020, include it
+                    pass
+                else:
+                    # Check if parent path exists in DB
+                    parent = path[:last_slash]
+                    if parent in all_albums:
+                        continue  # Has a parent, skip
 
             # Only include if has photos or children
             if data["photo_count"] == 0 and child_count == 0:

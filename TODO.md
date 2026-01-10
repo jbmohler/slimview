@@ -117,10 +117,10 @@
 - [x] Create sample `dev/tokens.json`
 - [ ] Document dev workflow in README
 
-### 5.2 Testing
-- [ ] Unit tests for digikam.py queries
-- [ ] Unit tests for auth token validation
-- [ ] Update test_server.py for new routes
+### 5.2 Testing ✓
+- [x] Unit tests for digikam.py queries (21 tests)
+- [x] Unit tests for auth token validation (10 tests)
+- [x] Update tests for new nested album functions
 - [ ] Manual test of full flow: login -> browse -> lightbox
 
 ### 5.3 Documentation
