@@ -12,7 +12,7 @@
             <div class="album-card-name">{{ album.name }}</div>
             <div class="album-card-meta">{{ album.photo_count }} photos</div>
             {% if album.date %}
-            <div class="album-card-date">{{ album.date }}</div>
+            <div class="album-card-date">{{ album.date|format_date }}</div>
             {% endif %}
         </a>
         {% else %}

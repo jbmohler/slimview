@@ -9,7 +9,7 @@
 {% block content %}
 <div class="album-page" x-data="{ lightbox: null, index: 0 }">
     <h1 class="page-title">{{ album.name }}</h1>
-    <p class="album-meta">{{ album.photo_count }} photos{% if album.date %} &middot; {{ album.date }}{% endif %}</p>
+    <p class="album-meta">{{ album.photo_count }} photos{% if album.date %} &middot; {{ album.date|format_date }}{% endif %}</p>
 
     <div class="photo-grid">
         {% for photo in photos %}
@@ -51,7 +51,7 @@
                         <span class="lightbox-caption-text">{{ photo.caption }}</span>
                         {% endif %}
                         {% if photo.date %}
-                        <span class="lightbox-caption-date">{{ photo.date[:10] }}</span>
+                        <span class="lightbox-caption-date">{{ photo.date|format_date }}</span>
                         {% endif %}
                     </div>
                 </div>

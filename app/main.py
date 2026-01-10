@@ -1,5 +1,6 @@
 """SlimView - FastAPI application."""
 
+import datetime
 from pathlib import Path
 
 import fastapi
@@ -15,6 +16,24 @@ from . import thumbnails
 templates = fastapi.templating.Jinja2Templates(
     directory=Path(__file__).parent / "templates"
 )
+
+
+def format_date(value: str | None) -> str:
+    """Format date string as 'mmm. dd yyyy' (e.g., 'Jan. 15 2024')."""
+    if not value:
+        return ""
+    try:
+        # Handle ISO format dates (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS)
+        date_str = value[:10]  # Take just the date part
+        dt = datetime.datetime.strptime(date_str, "%Y-%m-%d")
+        # Format as "Jan. 15 2024"
+        return dt.strftime("%b. %d %Y")
+    except (ValueError, TypeError):
+        return value  # Return original if parsing fails
+
+
+# Register custom Jinja2 filter
+templates.env.filters["format_date"] = format_date
 
 app = fastapi.FastAPI(title="SlimView", docs_url=None, redoc_url=None)
 
