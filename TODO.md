@@ -11,15 +11,15 @@
 - [x] Handle missing/corrupt database gracefully
 - [x] Write unit tests against dev database (15 tests)
 
-### 1.2 Thumbnail Generator (`app/thumbnails.py`)
-- [ ] `get_thumbnail_path(photo_id, album_id)` - returns cache path
-- [ ] `generate_thumbnail(source_path, dest_path)` - creates thumbnail
+### 1.2 Thumbnail Generator (`app/thumbnails.py`) ✓
+- [x] `get_thumbnail_path(photo_id, album_id)` - returns cache path
+- [x] `generate_thumbnail(source_path, dest_path)` - creates thumbnail
   - 300x300 max, maintain aspect ratio
   - EXIF orientation handling via `ImageOps.exif_transpose`
   - JPEG quality 80
   - Create parent directories as needed
-- [ ] Lazy generation: check cache first, generate on miss
-- [ ] Return placeholder path if source missing
+- [x] Lazy generation: check cache first, generate on miss
+- [x] Fallback to full-size if generation fails
 
 ### 1.3 Authentication (`app/auth.py`)
 - [ ] Load tokens from JSON file at startup

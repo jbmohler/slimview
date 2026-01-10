@@ -1,14 +1,6 @@
 """Tests for DigiKam database reader."""
 
-import os
-from pathlib import Path
-
-# Set up test environment before importing app modules
-TEST_DIR = Path(__file__).parent.parent / "dev"
-os.environ["SLIMVIEW_DIGIKAM_DB"] = str(TEST_DIR / "digikam4.db")
-os.environ["SLIMVIEW_PHOTOS_ROOT"] = str(TEST_DIR / "photos")
-
-from app import digikam  # noqa: E402
+from app import digikam
 
 
 class TestGetAlbums:

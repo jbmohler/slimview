@@ -9,6 +9,7 @@ import fastapi.templating
 
 from . import config
 from . import digikam
+from . import thumbnails
 
 # Templates setup
 templates = fastapi.templating.Jinja2Templates(
@@ -76,15 +77,24 @@ async def photo_full(photo_id: int):
 
 @app.get("/thumb/{photo_id}")
 async def photo_thumb(photo_id: int):
-    """Serve thumbnail (for now, just serve full size)."""
-    # TODO: Implement actual thumbnail generation in Phase 1.2
-    path = digikam.get_photo_path(photo_id)
-    if not path or not path.exists():
+    """Serve thumbnail, generating if needed."""
+    photo = digikam.get_photo(photo_id)
+    if not photo:
         raise fastapi.HTTPException(status_code=404, detail="Photo not found")
-    return fastapi.responses.FileResponse(
-        path,
-        media_type="image/jpeg",
+
+    source_path = digikam.get_photo_path(photo_id)
+    if not source_path or not source_path.exists():
+        raise fastapi.HTTPException(status_code=404, detail="Photo file not found")
+
+    thumb_path = thumbnails.get_or_create_thumbnail(
+        photo_id, photo.album_id, source_path
     )
+
+    if not thumb_path:
+        # Fall back to full-size if thumbnail generation failed
+        return fastapi.responses.FileResponse(source_path, media_type="image/jpeg")
+
+    return fastapi.responses.FileResponse(thumb_path, media_type="image/jpeg")
 
 
 @app.get("/health")
